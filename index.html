@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × Bioganix — Commercial Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bc-dark:#1a1f36;--bc-blue:#0066FF;--bc-blue-light:#3d8bfd;
+  --bc-cyan:#00C2CB;--bc-green:#00C853;--bc-white:#fff;
+  --bc-gray-50:#f7f8fc;--bc-gray-100:#eef0f6;--bc-gray-200:#d8dce8;
+  --bc-gray-400:#9298b0;--bc-gray-600:#5c6180;--bc-gray-800:#2d3250;
+  --bc-radius:16px;--bc-shadow:0 4px 24px rgba(0,0,0,.06);--bc-shadow-lg:0 12px 48px rgba(0,0,0,.1)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bc-gray-50);color:var(--bc-gray-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bc-gray-100);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:30px}
+.nav-links{display:flex;gap:14px}
+.nav-links a{font-size:12px;font-weight:600;color:var(--bc-gray-600);text-decoration:none;white-space:nowrap}
+.nav-links a:hover{color:var(--bc-blue)}
+.hero{position:relative;min-height:520px;background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 40%,#0a2e5c 100%);display:flex;align-items:center;justify-content:center;padding:140px 32px 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(0,194,203,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,102,255,.12) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,203,.12);border:1px solid rgba(0,194,203,.25);border-radius:50px;padding:6px 18px;font-size:12px;font-weight:600;color:var(--bc-cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeInDown .6s ease-out}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bc-cyan);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,54px);font-weight:400;color:var(--bc-white);line-height:1.15;margin-bottom:20px;animation:fadeInUp .7s ease-out .1s both}
+.hero h1 span{background:linear-gradient(135deg,var(--bc-cyan),var(--bc-blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:640px;margin:0 auto 36px;animation:fadeInUp .7s ease-out .25s both}
+.hero-stat-row{display:flex;justify-content:center;gap:48px;animation:fadeInUp .7s ease-out .4s both;flex-wrap:wrap}
+.hero-stat .num{font-size:30px;font-weight:800;color:var(--bc-white)}
+.hero-stat .num em{font-style:normal;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-stat .lbl{font-size:11px;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;text-align:center}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.section{max-width:1140px;margin:0 auto;padding:56px 32px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:12px}
+.section-tag::before{content:'';width:20px;height:2px;background:linear-gradient(90deg,var(--bc-blue),var(--bc-cyan));border-radius:2px}
+.section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:400;color:var(--bc-dark);line-height:1.2;margin-bottom:16px}
+.section .subtitle{font-size:16px;color:var(--bc-gray-600);max-width:700px;margin-bottom:48px}
+.exec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.exec-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.exec-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}
+.exec-card h3{font-size:15px;font-weight:700;color:var(--bc-dark);margin-bottom:8px}
+.exec-card p{font-size:13px;color:var(--bc-gray-600);line-height:1.6;flex:1}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case-card{background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.case-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}
+.case-body{padding:24px;flex:1}
+.case-body h4{font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:6px}
+.case-body .case-sector{font-size:11px;font-weight:600;color:var(--bc-blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.case-body p{font-size:13px;color:var(--bc-gray-600);line-height:1.6}
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.contact-section{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:48px;display:flex;align-items:center;gap:40px;color:#fff}
+.contact-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}
+.contact-info h3{font-size:22px;font-weight:700;margin-bottom:4px}
+.contact-role{font-size:14px;color:var(--bc-cyan);font-weight:600;margin-bottom:12px}
+.contact-details{display:flex;gap:24px;flex-wrap:wrap}
+.contact-details a{color:rgba(255,255,255,.8);text-decoration:none}
+.ftab{padding:10px 18px;border-radius:8px;border:1px solid var(--bc-gray-200);background:var(--bc-white);font-size:13px;font-weight:600;color:var(--bc-gray-600);cursor:pointer;transition:all .2s}
+.ftab:hover{border-color:var(--bc-blue);color:var(--bc-blue)}
+.ftab.active{background:var(--bc-blue);color:#fff;border-color:var(--bc-blue)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.footer{text-align:center;padding:40px 32px;font-size:12px;color:var(--bc-gray-400)}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{padding:120px 24px 60px}
+  .section{padding:40px 20px}
+  .exec-grid{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .contact-section{flex-direction:column;text-align:center;padding:36px 24px}
+  .contact-details{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange"/></div>
+    <div class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#value">What Changes</a>
+      <a href="#features">Features</a>
+      <a href="#lightning">Lightning AI</a>
+      <a href="#support">Support</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Proposal for Bioganix Ltd</div>
+    <h1>Bioganix — <span>one system for the whole operation</span></h1>
+    <p>Whiteboards, WhatsApp, hand-written WTNs, Apple AirTags and five separate systems. You've outgrown all of it. BigChange connects your office, your drivers and your compliance in one place — and it's built for exactly where you sit in the waste chain.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num"><em>One</em></div><div class="lbl">System — replaces 5 separate tools</div></div>
+      <div class="hero-stat"><div class="num"><em>Free</em></div><div class="lbl">Xero Platinum integration included</div></div>
+      <div class="hero-stat"><div class="num"><em>£0</em></div><div class="lbl">Upfront costs — was £3,000–4,000</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXEC SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>Vicki, Sarah — you said it clearly: you're trying to make systems do things they weren't designed to do</h2>
+    <p class="subtitle">When you first looked at BigChange three years ago, you didn't have your own fleet and the contract was 60 months with a £4,000 upfront fee. Both of those have changed. What hasn't changed is the core problem: WhatsApp, whiteboards, hand-written WTNs and AirTags were never designed for a haulage operation of this scale. Sarah — you said it best: "Cost aside, yours is probably the best." Let's sort the cost.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📋</div>
+      <h3>Digital WTNs — on site, before the weight</h3>
+      <p>The biggest operational pain: WinWay can't produce a WTN until after the vehicle is weighed, but the driver legally needs the customer signature before leaving site. So they write it by hand. In BigChange, the driver generates the WTN on site mid-job — before they've been weighed. Roger confirmed: if pulled over, the job card is already there. Whiteboard bottleneck gone.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🗂️</div>
+      <h3>Whiteboard scheduling — one source of truth</h3>
+      <p>Three people managing one whiteboard. Information gets missed, jobs get dropped, paid drivers sit with nothing. In BigChange, the schedule lives in the cloud. All three people work from the same view — changes update in real time across every device. A job added at 7am is on the driver's app by 7.01am. No board, no WhatsApp chain, no dropped bookings.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🚛</div>
+      <h3>Vehicle tracking — replace AirTags and Scania separately</h3>
+      <p>Lorries tracked through Scania. Trailers tracked through AirTags that ping once an hour. BigChange hardwires tracking into the lorries — free of charge, installation included. For trailers, Roger has fix-and-forget battery trackers that last five years and ping once an hour — same performance as AirTags but fully integrated into BigChange, not a separate consumer device.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏛️</div>
+      <h3>EA National Operator Returns — auto-generated</h3>
+      <p>Vicki — you were doing your quarterly returns the day of our demo. Roger's first time took him six weeks. BigChange generates it automatically — export to Excel, copy, paste directly into the EA portal. Done. Roger built macros that got it to 30 minutes. BigChange gets it to under five. The quarterly return that costs you hours becomes a button.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">♻️</div>
+      <h3>Digital waste tracking — EA/Defra October deadline</h3>
+      <p>The regulation that's been delayed twice is now confirmed for October. BigChange is actively in conversation with the EA and Defra — the haulier-side happy path is built. The disposal-side API is in development, with Roger personally leading it. When it lands, it lands automatically in your BigChange account. No additional cost, no separate system, no Excel workaround.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💼</div>
+      <h3>CRM for the sales team — quick notes, not 30-minute forms</h3>
+      <p>Vicki said the sales team don't use the current CRM properly — "I don't think they use it enough to really figure out if it works." Sarah said it perfectly: they get a two-minute call, they don't want to spend 30 minutes filling it in. BigChange lets them add a quick note against an opportunity in under a minute. Stages, probabilities, deal values, forecasting — all there when they need it.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔗</div>
+      <h3>Collection + disposal linked — demurrage tracked</h3>
+      <p>Single collection, single disposal — Roger confirmed this is Bioganix's standard model. BigChange links both jobs. Drive time calculated between collection and disposal using live Google traffic data. If demurrage is accumulated at either end, you can see precisely where it came from and invoice it back. One job, full visibility end to end.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">💳</div>
+      <h3>Xero — platinum partnership, two-way real-time sync</h3>
+      <p>You already use Xero. BigChange has a platinum partnership — not just an integration, a fully managed two-way sync. Invoice raised in BigChange, nominal codes, line items, everything syncs to Xero automatically. Payment marked in Xero, updates in BigChange. The API you currently have from WinWay to Xero stays untouched for weighbridge — BigChange adds the haulage layer on top.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE GRID -->
+<section class="section" id="value">
+  <div class="reveal">
+    <div class="section-tag">What Changes Day to Day</div>
+    <h2>The outcomes that matter for Bioganix</h2>
+    <p class="subtitle">Beyond the features — here's what the operation looks like once BigChange is in place.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📵</div>
+      <h3>WhatsApp for jobs — gone</h3>
+      <p>Jobs pushed directly to the driver's device the moment they're scheduled. Driver accepts, navigates to site, completes the job, submits the WTN — all on the app. The WhatsApp chain for "where are you?", "what did you collect?", "have you submitted the paperwork?" disappears. Two-way in-app messaging replaces it with a full audit trail against every job.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📌</div>
+      <h3>Whiteboard — retired</h3>
+      <p>The Monday-to-Sunday wall schedule that three people fight over is replaced with a live digital diary. Drag and drop. Colour-coded status. Live traffic-aware drive time warnings. Directors get the high-level screen they've always wanted showing loads in, loads out, completed, outstanding. Vicki — the one you described at the start of the call. It's there.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">✍️</div>
+      <h3>Hand-written WTNs — stopped</h3>
+      <p>Drivers fill in paper books on site because the weighbridge software can't produce a WTN before the weight is known. In BigChange, the driver generates the document on site mid-collection. They get the signature. If they're stopped in transit, the job card is on their device. The paper book stays in the office — where it belongs.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">📡</div>
+      <h3>AirTags — replaced</h3>
+      <p>AirTags on trailers that ping once an hour aren't integrated with anything — they're a workaround. BigChange fix-and-forget trackers are the same ping frequency, the same battery life (five years), but live inside BigChange alongside the lorry tracking. One map, all vehicles, all trailers. No separate app, no consumer device, no manual cross-referencing.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🚨</div>
+      <h3>EA compliance — automated</h3>
+      <p>Quarterly returns that take hours: generated in BigChange, exported to Excel, pasted into the EA portal. When the digital waste tracking regulation lands in October, the API calls to the EA portal happen automatically from BigChange in the background. No separate system, no new portal to learn, no manual submissions.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🔍</div>
+      <h3>Vehicle checks — forced, not forgotten</h3>
+      <p>You mentioned vehicle checks as something you want to do but struggle to enforce. In BigChange, drivers can't start the day without completing the check on the app. Defect raised — it goes to the office immediately with photos, timestamped, GPS-stamped. MOT, tax, insurance expiry all tracked with alerts. Compliance without chasing.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">⏱️</div>
+      <h3>Timesheets — auto-populated from job activity</h3>
+      <p>Drivers currently fill in manual timesheets for where they've been and how long. In BigChange, the app captures start work, end work, travel time and time on site automatically as they move through jobs. Timesheet builds itself. Clock in, clock out through the app — GPS-confirmed, so you know they were where they said they were.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div style="font-size:20px;margin-bottom:12px;">🏢</div>
+      <h3>One system for office, drivers and yard — not five</h3>
+      <p>Sarah asked the right question: "Is BigChange one platform for everybody?" Yes. It doesn't matter if it's the office admin, a driver, or a yard staff member using the tablet as a clock-in device — one system, different permission levels, one monthly cost. The systems you currently run in parallel — Humanity, R2C, WinWay scheduling workarounds, AirTags — assessed and consolidated where possible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="reveal">
+    <div class="section-tag">What We Covered</div>
+    <h2>Features — click to explore</h2>
+  </div>
+  <div class="reveal">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
+      <button class="ftab active" onclick="showTab('tab-crm',this)">🏢 CRM & Sales</button>
+      <button class="ftab" onclick="showTab('tab-scheduling',this)">📅 Scheduling</button>
+      <button class="ftab" onclick="showTab('tab-app',this)">📱 Driver App</button>
+      <button class="ftab" onclick="showTab('tab-finance',this)">💷 Finance & Xero</button>
+      <button class="ftab" onclick="showTab('tab-compliance',this)">✅ Waste Compliance</button>
+    </div>
+
+    <div id="tab-crm" class="tab-panel" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">CRM — collection sites, disposal sites, sales opportunities, full history</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">All your sites — collection sites and disposal sites — in one searchable CRM. Postcode, name, satellite view, geofence for precise direction</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Site-specific notes — access instructions, booking numbers, special requirements — shown on the driver's device every visit. Cuts the inbound office calls</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Sales CRM — quick opportunity entry for the sales team. Two-minute call → one-minute note. Stages, probabilities, deal values, forecasting reports. Doesn't require 30 minutes of admin</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Automated quote chasers — quote sent, 30-day expiry, chaser goes automatically from your email address. Revenue that was slipping through the cracks recovered without anyone lifting a finger</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Full job history per site — every collection, every disposal, every driver, every WTN, every photo. Permanent, searchable, accessible in seconds</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Notes and tagging — complaints, follow-ups, internal comms. All tagged against the right contact, with due dates and person alerts. No more sticky notes</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Permission-based roles — directors see everything including financials. Drivers see only their jobs. Yard staff see what they need. Each role configured separately</span></div>
+      </div>
+    </div>
+
+    <div id="tab-scheduling" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Scheduling — live diary, collection + disposal linked, live traffic routing</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Live digital diary — daily, weekly and monthly views. Colour-coded job status. All three office staff working from the same source of truth simultaneously. No whiteboard</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Collection + disposal linked — single collection, single disposal, linked as one operation. Drive time between them calculated using live Google Maps traffic. Demurrage tracked at both ends</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Drive time chevrons — alert when two jobs are booked too close together for the driver to make it. Prevents double-booking before it happens, not after</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Drag and drop — move jobs between drivers in seconds. Reactive job comes in, drag it onto the right driver's swim lane. Done</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Director dashboard — high-level screen showing loads due in and out, completed, outstanding. Not real-time transactional (JustAsk has a ~3-hour delay) but perfect for the daily overview the directors want</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Holiday management — drivers request leave on the app. Office approves. They're blocked out of the schedule automatically. No double-booking of drivers who are on holiday</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Pool vehicles — drivers swap vehicles day to day. BigChange tracks whichever vehicle they're in. Full vehicle audit trail regardless of who was driving</span></div>
+      </div>
+    </div>
+
+    <div id="tab-app" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Driver App — iOS, Android or rugged Samsung tablets</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">All jobs on the device — today's collections and disposals, linked and sequenced. Driver knows exactly where they're going and in what order</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">WTN on site — driver generates the waste transfer note during the job, before returning to the weighbridge. Customer signs on the device. If stopped in transit, the document is there</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">ABP movement records — separate job card on the same job for Animal By-Product loads. Roger to confirm template once Vicky sends an example record</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Waste stream selection — pre-populate what the driver is collecting, or leave it open for them to select on site. Multiple waste streams on one collection if needed</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Photos — time, date and GPS stamped on every photo. Full resolution. Can be set to any size on the job card template — the issue Sarah raised with Hudson Whites' small photos is a template setting, not a system limitation</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Start of day checklist — fit to drive, alcohol check, correct PPE, vehicle check. Forced before the driver starts. Compliance built into the routine</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Satnav built in — Google Maps or Waze, directed to the geofenced entrance of each site. Cuts the calls asking "where do I park?" and "how do I get in?"</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">24/7 support direct from the device — 0113 number. BigChange picks up, not Bioganix's office. Remote login to tablets if the driver needs help on site</span></div>
+      </div>
+    </div>
+
+    <div id="tab-finance" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Finance — Xero platinum sync, job costing, automated invoicing</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Xero platinum partnership — two-way real-time sync. Invoice raised in BigChange, syncs to Xero with nominal codes and all line items. Payment marked in Xero, updates in BigChange. Sarah confirmed: yes, all three invoice lines transfer across</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Invoice from completed job — collection done, disposal done, weight confirmed. Invoice raises from the job data automatically. Costings pull through: call-out fee, disposal rate, any additional charges</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Auto-email WTN — set to send automatically on collection, on disposal, and on job completion. Customer gets a copy at each stage without anyone in the office manually sending</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">True job costing — driver hourly rate, vehicle cost per mile, out-of-hours rates all tracked against every job. See exactly what each collection costs to deliver and what margin you made</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Demurrage tracking — time at collection site, time at disposal site, captured separately per linked job. Invoice the demurrage back to whoever caused it with full evidence of timestamps</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">WinWay integration — Roger to review API documentation from WinWay. BigChange has open APIs. If WinWay exposes the right endpoints, the two systems can be connected to eliminate double-entry between weighbridge and job management</span></div>
+      </div>
+    </div>
+
+    <div id="tab-compliance" class="tab-panel" style="display:none;background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:16px;">Waste compliance — WTNs, EA returns, digital tracking regulation</h3>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Digital WTNs mid-job — generated on the app before the vehicle is weighed. Driver and customer signature on site. No hand-written books. Full legal compliance without the paper</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">EA National Operator Returns — generated automatically from job data. Export to Excel, copy-paste directly into the EA portal. What takes Vicky hours takes minutes. Roger's first time manually took him six weeks</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">EA digital waste tracking — on the BigChange product roadmap and actively developed. Haulier-side happy path complete. Disposal-side in development pending EA's own portal being ready. When it lands, it lands automatically for all BigChange customers</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">ABP movement records — separate job card on the same job for Animal By-Product loads. Template to be confirmed once Vicky sends an example</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Custom worksheets per job type — each collection type has its own worksheet. What the driver fills in is specific to what they're collecting. Built by Bioganix using the Word plugin — no BigChange involvement to update them</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Vehicle checks forced — driver can't start the day without completing it. Defects logged with photos, timestamped, GPS-stamped. R2C garage integration: BigChange can't replicate the direct garage link, but automatically emails defect details to the workshop on severity</span></div>
+        <div style="display:flex;align-items:start;gap:10px;"><span style="color:var(--bc-green);font-weight:700;">✓</span><span style="font-size:13px;color:var(--bc-gray-800);">Fleet compliance — MOT, road tax, insurance, service dates all tracked with advance alerts. No more missed MOTs. Every vehicle in one place</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTNING AI -->
+<section class="section" id="lightning">
+  <div class="reveal">
+    <div class="section-tag">Just Launched</div>
+    <h2>BigChange Lightning — the AI Roger and Matthew mentioned</h2>
+    <p class="subtitle">Sarah — you asked about data reporting and the director dashboard. Lightning gives you all of that in plain English, plus AI that makes your drivers better at their paperwork.</p>
+  </div>
+  <div style="background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:40px;position:relative;overflow:hidden;" class="reveal">
+    <div style="position:absolute;top:-40%;right:-10%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.08) 0%,transparent 70%);"></div>
+    <div style="position:relative;z-index:2;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+        <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(0,194,203,.15),rgba(0,102,255,.15));border:3px solid var(--bc-cyan);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">⚡</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:4px;">BigChange Lightning · included free</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:24px;color:#fff;">Ask your operation anything. Get the answer in seconds.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">💬</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JustAsk</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">"How many collections did we complete last week?" "Which drivers had the most no-access incidents?" "What's our outstanding invoice value?" Plain English questions, instant answers. The director dashboard the team has always wanted — ask it anything.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🎯</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">Scheduling Assist AI</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">For any collection or disposal job, tells you the closest, lowest-cost, correctly qualified driver available. Shows the cost before you commit. Removes the guesswork from reactive scheduling when the whiteboard is no longer the source of truth.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🔧</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JobReady</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Before a driver arrives on site, AI briefs them on the previous visits — what was collected, access issues, any site notes. Reduces the calls back to the office asking "what am I picking up?" and "how do I get in?"</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:18px;">
+          <div style="font-size:18px;margin-bottom:8px;">🎤</div>
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;">JobScribe</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.5);">Driver speaks their job notes — AI transcribes and tidies them into a professional record. Faster for the driver, cleaner for the office. The driver who writes nothing now writes a complete record.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="section" id="support">
+  <div class="reveal">
+    <div class="section-tag">You're Not on Your Own</div>
+    <h2>Implementation — baby steps, not the kitchen sink</h2>
+    <p class="subtitle">Sarah — you said there's a deep fear that the team will be boggled by information. Matthew addressed this directly: you start with 20% of the system that solves 80% of the headaches. Here's how it works.</p>
+  </div>
+  <div class="support-grid">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🚀</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">Premier Implementation</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Dedicated Implementation Manager — owns Bioganix's onboarding from day one to go-live</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">24 hours of 1-to-1 sessions — structured and staged. Not everything at once. Start with scheduling and the driver app. Grow into CRM, finance, compliance reporting</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Roger's first convert was a 76-year-old driver who threw the paper out of the office window and did it near-perfectly on the tablet from day one</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">BigChange University — bite-sized video guides at Core, Advanced and Expert level. Vicki and Sarah can work through them at their own pace</span></div>
+      </div>
+    </div>
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🤝</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">Roger Quinn — Waste Sector Expertise</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Roger designed BigChange's waste best practice. He knows the EA quarterly returns inside out — he used to do them manually at Quest</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Roger actually onboarded BigChange while working at Quest Waste Management — he's been on your side of this conversation before</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Roger is personally leading the EA digital waste tracking development for BigChange — he's in conversation with the EA and Defra directly</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">WinWay API review — Roger will assess the API documentation once Vicky and Sarah send it across, to determine what's plausible on integration</span></div>
+      </div>
+    </div>
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);padding:28px;display:flex;flex-direction:column;gap:12px;" class="reveal">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:22px;">🛡️</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);">24/7 Leeds-Based Support</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">250 BigChange staff — all based in Leeds. Anyone you ever deal with is UK-based, same timezone, same day</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Drivers call direct — 0113 number on the device. They call BigChange, not your office. Removes the inbound calls from drivers stuck in the field</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">Remote device login — if a driver on a tablet needs help, BigChange logs in remotely and guides them through in real time</span></div>
+        <div style="display:flex;align-items:start;gap:8px;"><span style="color:var(--bc-green);font-weight:700;flex-shrink:0;">✓</span><span style="font-size:13px;color:var(--bc-gray-600);">2,500+ customers feeding back — new features every month, actively developed. EA digital waste tracking on the roadmap because the whole waste sector is asking for it</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="cases">
+  <div class="reveal">
+    <div class="section-tag">In Good Company</div>
+    <h2>Waste companies on BigChange</h2>
+    <p class="subtitle">You'll know some of these. Roger's worked alongside several of them. This is the sector BigChange was built for.</p>
+  </div>
+  <div class="case-grid">
+
+    <a href="https://www.bigchange.com/success-stories/lanes-group-plc" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/66fffb029cf97c77b995fee2_66ba1e7098fc500643c5daac_1200pix_bigchange_lanes_04043.jpeg" alt="Lanes Group" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(0,102,255,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">Read</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Waste & Water · National · 1,000+ BigChange users</div>
+        <h4>Lanes Group — UK's largest drainage and water services company</h4>
+        <p>Lanes Group — you'd know them as Lanes For Drains, Clear-flow, AQS and Sapphire. 4,000 staff, 3,000 fleet assets, £500M turnover. Processing <strong>500+ jobs per day</strong> — a 400% rise — across their national operation. Matthew mentioned them on the call. The largest in the waste sector trusts BigChange across every contract.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read their story →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/quest-wastes-no-time-in-expanding-business-with-bigchange" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d7f922c04e8ddd1472420c_Quest.webp" alt="Quest Waste Management" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(0,102,255,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">Read</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Waste & Drainage · Yorkshire · Doubled Workforce · ISO Accredited</div>
+        <h4>Quest Waste Management — Roger's former employer, transformed by BigChange</h4>
+        <p>Yorkshire-based drainage and waste specialist — tankering, CCTV, jetting, no-dig pipe repairs. Roger worked at Quest and was involved in their BigChange implementation. In 18 months: <strong>new depot opened, £1.8m invested in fleet, workforce doubled, 150,000 sheets of paper eliminated per year.</strong> "BigChange has helped us to transform our business — from initial enquiry through to invoicing." Ivan Smyth, MD.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read their story →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/bigchange-job-management-system-helps-waste-company-seriously-grow-business" target="_blank" rel="noreferrer" class="case-card reveal" style="text-decoration:none;color:inherit;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/66fffeeb3d88ada0875dddfc_65aec09a6219eaa0ecc3d5a0_65a0f49e6c4b374b6f592052_serious-waste-management-large.webp" alt="Serious Waste" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(0,102,255,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;">Read</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Waste & Sewage · Nationwide · 30% Growth · 15,000 Customers</div>
+        <h4>Serious Waste — nationwide sewage, grease and wastewater — 30% business growth</h4>
+        <p>Nationwide sewage and wastewater company with 6 UK depots, 15,000 customers including Everton FC, Whitbread and Severn Trent Water. Replaced disconnected systems with BigChange — WTNs, dynamic risk assessments, vehicle checks, timesheets and job reporting all on the app. <strong>30% business growth</strong> following implementation. "BigChange gives us a single, centralised system that has streamlined every aspect of the business." Jeremy Proctor, MD.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read their story →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Indicative Pricing</div>
+    <h2>Indicative costs — based on what we discussed</h2>
+    <p class="subtitle">Sarah asked for indicative pricing before going further. Here's the ballpark — formal quote to follow once the WinWay position is confirmed with the MD and GM.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;" class="reveal">
+
+    <!-- What's changed -->
+    <div style="background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:32px;overflow:hidden;position:relative;">
+      <div style="position:absolute;top:-30%;right:-10%;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.06),transparent 70%);"></div>
+      <div style="position:relative;z-index:2;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:20px;">What's changed since you last looked</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:start;gap:12px;">
+            <span style="color:var(--bc-green);font-size:15px;flex-shrink:0;">✓</span>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">No upfront cost — was £3,000–4,000</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">The setup fee that put you off three years ago is gone. Monthly subscription only, from day one</div></div>
+          </div>
+          <div style="display:flex;align-items:start;gap:12px;">
+            <span style="color:var(--bc-green);font-size:15px;flex-shrink:0;">✓</span>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">36-month contract — was 60 months</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">Three years, not five. A significantly shorter commitment than what you were quoted before</div></div>
+          </div>
+          <div style="display:flex;align-items:start;gap:12px;">
+            <span style="color:var(--bc-green);font-weight:700;font-size:15px;flex-shrink:0;">✓</span>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Xero integration — FREE</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">Platinum partnership, two-way sync, included in the package</div></div>
+          </div>
+          <div style="display:flex;align-items:start;gap:12px;">
+            <span style="color:var(--bc-green);font-size:15px;flex-shrink:0;">✓</span>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Vehicle tracking — FREE</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">Hardwired into lorries, installation free. Fix-and-forget trailer trackers available. Replaces AirTags and Scania separately</div></div>
+          </div>
+          <div style="display:flex;align-items:start;gap:12px;">
+            <span style="color:var(--bc-green);font-size:15px;flex-shrink:0;">✓</span>
+            <div><div style="font-size:13px;font-weight:700;color:#fff;">Price flexibility — new CEO, clear message</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">If Bioganix is the right fit and we're the right fit for Bioganix, Matthew won't lose on price. Faster commitment = more flexibility on cost</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicative quote -->
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:2px solid var(--bc-blue);box-shadow:var(--bc-shadow-lg);overflow:hidden;display:flex;flex-direction:column;">
+      <div style="padding:16px 24px;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);">Bioganix Ltd</div>
+        <div style="font-size:13px;font-weight:600;color:#fff;margin-top:2px;">Indicative monthly cost (exc. VAT)</div>
+      </div>
+
+      <div style="padding:14px 24px;border-bottom:1px solid var(--bc-gray-100);display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--bc-dark);">10 × driver licences</div>
+          <div style="font-size:11px;color:var(--bc-gray-400);margin-top:2px;">Full app access — jobs, WTNs, vehicle checks, tracking</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--bc-blue);">~£80/user</div>
+      </div>
+      <div style="padding:14px 24px;border-bottom:1px solid var(--bc-gray-100);display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--bc-dark);">10–12 × office/sales licences</div>
+          <div style="font-size:11px;color:var(--bc-gray-400);margin-top:2px;">CRM, scheduling, compliance, reporting, finance</div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--bc-blue);">~£80/user</div>
+      </div>
+      <div style="padding:14px 24px;border-bottom:1px solid var(--bc-gray-100);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:13px;font-weight:600;color:var(--bc-dark);">Premier support</div>
+        <div style="font-size:13px;font-weight:700;color:var(--bc-blue);">£133/month</div>
+      </div>
+      <div style="padding:10px 24px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:12px;color:var(--bc-gray-600);">Xero integration — platinum partnership</div>
+        <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">FREE</span>
+      </div>
+      <div style="padding:10px 24px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:12px;color:var(--bc-gray-600);">Vehicle tracking + installation (lorries)</div>
+        <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">FREE</span>
+      </div>
+      <div style="padding:10px 24px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:12px;color:var(--bc-gray-600);">Upfront costs</div>
+        <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">£0</span>
+      </div>
+
+      <div style="padding:20px 24px;text-align:center;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);">
+        <div style="font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Indicative monthly total (exc. VAT)</div>
+        <div><span style="font-family:'DM Serif Display',serif;font-size:42px;color:#fff;line-height:1;">~£1,800</span></div>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:6px;">20 users × ~£80 + £133 · formal quote follows</div>
+      </div>
+
+      <div style="padding:16px 24px;background:rgba(255,165,0,.05);border-top:1px solid rgba(255,165,0,.15);">
+        <div style="font-size:12px;color:#b45309;line-height:1.6;">⚠️ This is indicative only. Once WinWay position is confirmed and user numbers are agreed, Matthew will issue a formal quote — with the flexibility discussed on the call factored in.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Next Steps</div>
+    <h2>Two things to do — then we come and see you</h2>
+    <p class="subtitle">Vicki, Sarah — as discussed, here's the plan from here.</p>
+  </div>
+
+  <div style="max-width:720px;margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:36px;border:2px solid var(--bc-blue);box-shadow:var(--bc-shadow-lg);position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📞</div>
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);">Next Step</div>
+          <h3 style="font-size:19px;font-weight:700;color:var(--bc-dark);margin-top:2px;">Come back to Matthew with a time next week</h3>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.7;">Have a read through, share it with the team — then just drop Matthew a message with a time that works next week and we'll get a catch-up in the diary to discuss next steps and talk commercials.</p>
+      <div style="margin-top:16px;">
+        <a href="mailto:matthew.fryer@bigchange.com?subject=Bioganix — WinWay API Docs &amp; Catch Up" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--bc-blue),#0050cc);color:#fff;text-decoration:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(0,102,255,.25);">
+          📧 Drop Matthew a message
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:.4;margin-bottom:12px;"/><br>
+  This proposal was prepared exclusively for Bioganix Ltd. Confidential.
+</div>
+
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+function showTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+const observer=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('visible'),i*80),observer.unobserve(e.target))})},{threshold:.05});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)});
+</script>
+</body>
+</html>
